@@ -1,0 +1,32 @@
+# 领域 RAG 实验 · 本机运行依赖
+# 实测环境：Windows 11 专业版 / Python 3.13.14 / 32 CPU / 32 GB RAM / 无 NVIDIA GPU（纯 CPU 路线）
+# 安装顺序见 README.md：先建 venv，再单独装 torch CPU 版与 faiss-cpu 预编译 wheel，最后装本文件
+
+# --- 文档解析与数据处理 ---
+pymupdf>=1.24,<2
+pdfplumber>=0.11,<1
+pandas>=2.2
+jieba>=0.42
+
+# --- 本地向量化 / 重排模型推理 ---
+# torch 单独安装：python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+sentence-transformers>=5,<7
+transformers>=4.45,<6
+huggingface-hub>=0.25
+
+# --- 索引与检索 ---
+# faiss-cpu 单独安装：python -m pip install faiss-cpu==1.16.1 --only-binary :all:
+faiss-cpu==1.16.1
+rank-bm25>=0.2.2
+numpy>=1.26,<3
+
+# --- 生成与 RAGAS 评估（OpenAI 兼容 API） ---
+openai>=1.50
+ragas==0.4.4
+datasets>=2.19
+# 若 import ragas 报 ChatVertexAI 相关错误，再补：langchain-community<0.4
+
+# --- 配置与工具 ---
+PyYAML>=6.0
+python-dotenv>=1.0
+tqdm

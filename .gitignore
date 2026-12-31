@@ -1,0 +1,9 @@
+.env
+.venv/
+indexes/
+data/_source/
+smoke/
+__pycache__/
+*.pyc
+runs/budget_ledger.jsonl
+BUDGET_EXCEEDED.flag

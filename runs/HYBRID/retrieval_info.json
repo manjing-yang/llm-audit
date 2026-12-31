@@ -1,0 +1,10 @@
+{
+  "run_id": "HYBRID",
+  "mode": "hybrid",
+  "rerank": false,
+  "recall_top_k": 20,
+  "final_top_k": 5,
+  "rrf_k": 60,
+  "n_queries": 60,
+  "elapsed_s": 0.01
+}

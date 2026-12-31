@@ -1,0 +1,9 @@
+{
+  "n_queries": 60,
+  "n_answerable": 50,
+  "n_unanswerable": 10,
+  "gold_chunks_mean": 2.23,
+  "missing_files": [],
+  "chunk_size": 512,
+  "chunks_file": "data/chunks.jsonl"
+}

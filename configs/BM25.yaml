@@ -1,0 +1,4 @@
+run_id: BM25
+retrieval:
+  dense: false
+  sparse: true

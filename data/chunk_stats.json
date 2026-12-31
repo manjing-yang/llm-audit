@@ -1,0 +1,11 @@
+{
+  "run_id": "RERANK",
+  "strategy": "recursive",
+  "chunk_size": 512,
+  "chunk_overlap": 64,
+  "n_chunks": 856,
+  "len_min": 54,
+  "len_max": 574,
+  "len_mean": 421.6,
+  "len_median": 444
+}

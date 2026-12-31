@@ -1,0 +1,4 @@
+run_id: HYBRID
+retrieval:
+  sparse: true
+  hybrid: true

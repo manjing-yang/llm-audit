@@ -1,0 +1,54 @@
+{
+  "run_id": "HYBRID",
+  "config_hash": "7437826da87f",
+  "seed": 42,
+  "timestamp": "2026-12-25T09:50:04+00:00",
+  "retrieval": {
+    "n": 50,
+    "recall@1": 0.76,
+    "recall@3": 0.96,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.8567,
+    "ndcg@5": 0.8441,
+    "hit@final": 1.0
+  },
+  "retrieval_by_qtype": {
+    "fact": {
+      "n": 12,
+      "recall@1": 0.4167,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.6667,
+      "ndcg@5": 0.752,
+      "hit@final": 1.0
+    },
+    "multihop": {
+      "n": 38,
+      "recall@1": 0.8684,
+      "recall@3": 0.9474,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9167,
+      "ndcg@5": 0.8732,
+      "hit@final": 1.0
+    }
+  },
+  "n_queries_total": 60,
+  "n_unanswerable": 10,
+  "ragas": {
+    "faithfulness": 0.7777,
+    "answer_relevancy": 0.6247,
+    "context_precision": 0.6272,
+    "context_recall": 0.7889,
+    "pass_threshold": {
+      "faithfulness": false,
+      "answer_relevancy": false,
+      "context_precision": false,
+      "context_recall": false
+    }
+  },
+  "judge_model": "deepseek-flash",
+  "judge_embedding": "BAAI/bge-small-zh-v1.5"
+}

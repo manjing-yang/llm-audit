@@ -1,0 +1,54 @@
+{
+  "run_id": "B0",
+  "config_hash": "69756461e865",
+  "seed": 42,
+  "timestamp": "2026-12-25T09:48:19+00:00",
+  "retrieval": {
+    "n": 50,
+    "recall@1": 0.74,
+    "recall@3": 0.94,
+    "recall@5": 0.96,
+    "recall@10": 0.96,
+    "mrr": 0.8317,
+    "ndcg@5": 0.8225,
+    "hit@final": 0.96
+  },
+  "retrieval_by_qtype": {
+    "fact": {
+      "n": 12,
+      "recall@1": 0.4167,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.6528,
+      "ndcg@5": 0.7411,
+      "hit@final": 1.0
+    },
+    "multihop": {
+      "n": 38,
+      "recall@1": 0.8421,
+      "recall@3": 0.9211,
+      "recall@5": 0.9474,
+      "recall@10": 0.9474,
+      "mrr": 0.8882,
+      "ndcg@5": 0.8482,
+      "hit@final": 0.9474
+    }
+  },
+  "n_queries_total": 60,
+  "n_unanswerable": 10,
+  "ragas": {
+    "faithfulness": 0.8109,
+    "answer_relevancy": 0.6113,
+    "context_precision": 0.6146,
+    "context_recall": 0.7333,
+    "pass_threshold": {
+      "faithfulness": false,
+      "answer_relevancy": false,
+      "context_precision": false,
+      "context_recall": false
+    }
+  },
+  "judge_model": "deepseek-flash",
+  "judge_embedding": "BAAI/bge-small-zh-v1.5"
+}

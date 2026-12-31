@@ -1,0 +1,10 @@
+{
+  "run_id": "RERANK",
+  "mode": "dense",
+  "rerank": true,
+  "recall_top_k": 20,
+  "final_top_k": 5,
+  "rrf_k": 60,
+  "n_queries": 60,
+  "elapsed_s": 133.71
+}

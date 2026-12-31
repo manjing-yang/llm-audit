@@ -1,0 +1,88 @@
+# B0 基线配置 · 所有消融 run 只覆盖本文件中的一个字段
+# 每个 run 保存一份 configs/{run_id}.yaml 快照，并把 config_hash 写进 metrics.json
+
+run_id: B0
+seed: 42
+
+paths:
+  raw: data/raw
+  manifest: data/manifest.csv
+  parsed: data/parsed.jsonl
+  chunks: data/chunks.jsonl
+  chunk_stats: data/chunk_stats.json
+  golden: data/golden.jsonl
+  index_dir: indexes/dense_bge
+  bm25_index: indexes/bm25.pkl
+  prompt_template: src/prompt_template.txt
+  runs: runs
+  figures: reports/figures
+
+parse:
+  tool: pymupdf              # pymupdf | pdfplumber
+  remove_headers_footers: true
+  table_policy: markdown_text  # 表格转文本，需在报告第 4 章说明
+
+chunk:
+  strategy: recursive        # recursive | structure_aware | fixed
+  chunk_size: 512            # 消融 C256 / C1024 只改此值（overlap 按比例）
+  chunk_overlap: 64
+  metadata_fields: [chunk_id, doc_id, page, title, text]
+
+embedding:
+  model: BAAI/bge-small-zh-v1.5
+  dim: 512
+  device: cpu                # 本机无 CUDA，保持 cpu
+  batch_size: 32
+  normalize_embeddings: true
+  # BGE 中文检索建议给 query 加指令前缀；v1.5 可不加，但 query 与文档侧必须全程保持一致
+  query_instruction: "为这个句子生成表示以用于检索相关文章："
+  similarity: cosine
+  hf_endpoint: https://hf-mirror.com   # 运行时由环境变量 HF_ENDPOINT 覆盖
+
+index:
+  # 本机 Smart App Control 阻止 faiss 未签名 DLL（Code Integrity 3077/3033）。
+  # IndexFlatIP 本质是穷举内积，这里改用等价的 NumPy 精确内积检索，报告第 3 章需写明替代理由。
+  type: numpy_exact_ip
+  factory: numpy_exact_ip     # 已归一化向量：内积等价于 cosine
+
+retrieval:
+  dense: true
+  sparse: false              # 消融 BM25 / HYBRID 时切换
+  hybrid: false
+  rrf_k: 60
+  recall_top_k: 20           # 大召回窗口，供 rerank 精排
+  final_top_k: 5             # 消融 K3 / K10 / K20 只改此值
+  bm25:
+    k1: 1.5
+    b: 0.75
+    tokenizer: jieba         # 中文必须分词，否则 BM25 退化
+
+rerank:
+  enabled: false             # 消融 RERANK 时置 true
+  model: BAAI/bge-reranker-base
+  window: 20                 # top-20 重排
+  keep: 5                    # 保留 top-5 进 Prompt
+  device: cpu
+
+generation:
+  provider: openai_compatible
+  model: ${GEN_MODEL}        # 来自 .env
+  temperature: 0             # 保证可复现
+  max_tokens: 1024
+  cite_instruction: true     # 消融 NOCITE 时置 false
+  refusal_instruction: true
+  refusal_text: "根据现有资料无法回答"
+
+eval:
+  retrieval_metrics: [recall@1, recall@3, recall@5, recall@10, mrr, ndcg@5]
+  ragas_metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+  judge_model: ${JUDGE_MODEL}
+  # AnswerRelevancy 是依赖 embedding 的指标，需单独指定评判用 embedding 模型
+  judge_embedding: ${JUDGE_EMBEDDING}
+  thresholds:
+    faithfulness: 0.85
+    context_recall: 0.85
+    context_precision: 0.70
+    answer_relevancy: 0.80
+  max_retries: 5             # API 限流 / 超时重试
+  batch_size: 4              # 控制并发，避免触发速率限制
